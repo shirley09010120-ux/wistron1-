@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1142國際策略管理_緯創資通專案</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        wistron: {
+                            teal: '#00828a',      // 緯創藍綠色
+                            green: '#6fc315',     // 緯創亮綠色
+                            darkTeal: '#004d52',  // 深藍綠色
+                            lightTeal: '#f0fafb', // 極淺藍綠色背景
+                            lightGreen: '#f5fcf0',// 極淺亮綠色背景
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .en-text { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        /* 增加流暢的明暗切換動畫 */
+        .transition-colors {
+            transition-property: background-color, border-color, text-color, fill, stroke;
+            transition-duration: 300ms;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-850 dark:text-slate-100 font-sans flex flex-col md:flex-row transition-colors duration-300">
+
+    <!-- Left Sidebar (選單靠左) -->
+    <aside class="w-full md:w-72 bg-gradient-to-b from-wistron-darkTeal to-slate-950 text-white flex flex-col md:fixed md:inset-y-0 md:left-0 z-50 border-r border-wistron-teal/20 shadow-xl">
+        <!-- Logo Header -->
+        <div class="p-6 border-b border-wistron-teal/30 flex items-center space-x-3 bg-slate-950/40">
+            <i data-lucide="server" class="h-8 w-8 text-wistron-green"></i>
+            <div>
+                <h1 class="text-xl font-bold tracking-wider text-white">Wistron</h1>
+                <p class="text-[11px] text-wistron-green font-semibold">1142 國際策略管理 - 期末專案</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs (Vertical Menu) -->
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <button onclick="switchTab('home')" id="tab-home" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap bg-gradient-to-r from-wistron-teal to-wistron-green text-white font-bold shadow-lg shadow-wistron-teal/20">
+                <i data-lucide="home" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">1. 領航 AI 轉型</span>
+                    <span class="text-[10px] font-normal opacity-80">Home / Transformation</span>
+                </div>
+            </button>
+            <button onclick="switchTab('tech')" id="tab-tech" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1">
+                <i data-lucide="cpu" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">2. 核心技術</span>
+                    <span class="text-[10px] font-normal opacity-80">Core Technology</span>
+                </div>
+            </button>
+            <button onclick="switchTab('global')" id="tab-global" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1">
+                <i data-lucide="globe" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">3. 全球佈局</span>
+                    <span class="text-[10px] font-normal opacity-80">Global Footprint</span>
+                </div>
+            </button>
+            <button onclick="switchTab('performance')" id="tab-performance" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1">
+                <i data-lucide="bar-chart-2" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">4. 經營績效</span>
+                    <span class="text-[10px] font-normal opacity-80">Performance</span>
+                </div>
+            </button>
+            <button onclick="switchTab('esg')" id="tab-esg" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1">
+                <i data-lucide="leaf" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">5. 數位轉型與永續</span>
+                    <span class="text-[10px] font-normal opacity-80">ESG & Digital</span>
+                </div>
+            </button>
+            <button onclick="switchTab('future')" id="tab-future" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1">
+                <i data-lucide="rocket" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">6. 未來藍圖</span>
+                    <span class="text-[10px] font-normal opacity-80">Future Outlook</span>
+                </div>
+            </button>
+            <!-- 互動測驗 (第 7 項) -->
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-wistron-green hover:bg-white/10 hover:text-white mt-1 border border-wistron-green/30">
+                <i data-lucide="help-circle" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">7. 互動測驗</span>
+                    <span class="text-[10px] font-normal opacity-80">Interactive Quiz</span>
+                </div>
+            </button>
+            <!-- 團隊與反思 (第 8 項) -->
+            <button onclick="switchTab('team')" id="tab-team" class="tab-btn w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition-all whitespace-nowrap text-amber-300 hover:bg-white/10 hover:text-amber-400 mt-4 border border-amber-500/30">
+                <i data-lucide="users" class="h-5 w-5"></i>
+                <div class="text-left leading-tight">
+                    <span class="block text-sm">8. 團隊與反思</span>
+                    <span class="text-[10px] font-normal opacity-80">Team & Reflections</span>
+                </div>
+            </button>
+        </nav>
+
+        <!-- Footer inside Sidebar -->
+        <div class="p-4 border-t border-wistron-teal/20 text-slate-400 text-xs text-center bg-slate-950/40 hidden md:block">
+            <p>© 2026 國際策略管理 G1 Merida.</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 md:ml-72 flex flex-col min-h-screen">
+        
+        <!-- Sticky Top Bar (置頂控制面板：語系、明暗、語音) -->
+        <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-sm transition-colors duration-300">
+            <!-- Left Header Info -->
+            <div class="flex items-center space-x-2 text-slate-500 dark:text-slate-400 text-xs">
+                <span class="px-2 py-1 bg-wistron-teal/10 dark:bg-wistron-teal/20 text-wistron-teal dark:text-wistron-lightTeal rounded-md font-bold">1142 國際策略管理</span>
+                <span class="hidden sm:inline">|</span>
+                <span class="hidden sm:inline">Wistron 互動式學習資源</span>
+            </div>
+
+            <!-- Interactive Panel (Controls Panel) -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- 1. Language Controls (僅中文與僅英文切換) -->
+                <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <button onclick="setLanguage('zh')" id="lang-zh" class="px-3.5 py-1 text-xs font-bold rounded-md bg-white dark:bg-slate-700 text-wistron-teal shadow-sm transition-all">中文</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="px-3.5 py-1 text-xs font-bold rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all">English</button>
+                </div>
+
+                <!-- 2. Text-to-Speech Controls -->
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700">
+                    <button onclick="toggleVoice()" id="voice-btn" class="flex items-center space-x-1 px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-all">
+                        <i data-lucide="volume-2" class="h-3.5 w-3.5 text-wistron-teal"></i>
+                        <span id="voice-text">語音朗讀</span>
+                    </button>
+                    <button onclick="stopVoice()" id="stop-voice-btn" class="hidden px-2 py-1 hover:text-red-500 transition-colors" title="停止朗讀">
+                        <i data-lucide="square" class="h-3 w-3"></i>
+                    </button>
+                </div>
+
+                <!-- 3. Light/Dark Mode Toggle -->
+                <button onclick="toggleTheme()" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all" title="切換明暗模式">
+                    <i data-lucide="sun" class="h-4 w-4 block dark:hidden"></i>
+                    <i data-lucide="moon" class="h-4 w-4 hidden dark:block text-wistron-green"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Chapter Contents -->
+        <main class="flex-grow">
+
+            <!-- ================= PAGE 1: Home ================= -->
+            <div id="content-home" class="tab-content min-h-screen p-6 md:p-12 space-y-8 bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">首頁：領航 AI 轉型</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Home: Leading the AI Transformation</p>
+                </div>
+
+                <!-- 轉型故事與減法哲學 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="trending-up" class="h-6 w-6 text-wistron-green"></i>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 zh-block">轉型故事與減法哲學</h3>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 en-block hidden">Transformation Story & Subtraction Philosophy</h3>
+                    </div>
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed zh-block">
+                        緯創成功示範了傳統代工廠如何透過產品組合優化與<strong>「減法哲學」</strong>實現價值重估。公司果斷放棄了競爭激烈、低毛利的手機與組裝業務（如近年已出售印度手機廠，並相繼剝離昆山與印度廠等低效益資產），並將集團重兵與資源全面轉向技術門檻極高的伺服器、高階 GPU 基板與工業電腦領域。這不僅是業務轉移，更是企業體質與 DNA 的本質性轉變。
+                    </p>
+                    <p class="text-slate-650 dark:text-slate-400 leading-relaxed en-block hidden text-sm en-text italic">
+                        Wistron successfully demonstrated how a traditional contract manufacturer can achieve a re-rating of its valuation through product portfolio optimization and a "philosophy of subtraction." The company decisively divested from highly competitive, low-margin smartphone and assembly businesses (such as selling its India plant, and divesting low-efficiency assets in Kunshan and India), fully redirecting its group resources toward high-barrier servers, high-end GPU substrates, and industrial computers. This is not just a business relocation, but an essential transformation of the corporate DNA.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 企業願景與使命 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 flex flex-col transition-all duration-300">
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 zh-block">企業願景與使命</h3>
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 en-block hidden">Corporate Vision & Mission</h3>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed zh-block">
+                            致力於成為全球受尊崇的科技服務領導者，並透過持續創新提升人類生活品質與環境永續。其企業使命為成為值得信賴的合作夥伴，提供頂尖技術與服務，成功從過去的 ODM 製造轉型為結合雲端、AI、通訊與智慧交通的整合解決方案提供者。
+                        </p>
+                        <p class="text-slate-650 dark:text-slate-400 leading-relaxed en-block hidden text-xs en-text italic">
+                            Wistron is dedicated to becoming a globally respected leader in technology services, enhancing human life quality and environmental sustainability through continuous innovation. Its mission is to be a trustworthy partner, providing top-tier technology and services, transitioning from its historical ODM manufacturing role to an integrated solution provider combining cloud, AI, telecommunications, and smart transportation.
+                        </p>
+                    </div>
+
+                    <!-- 核心財務成就 -->
+                    <div class="bg-gradient-to-br from-wistron-darkTeal to-slate-900 rounded-2xl shadow-sm p-8 border border-wistron-teal/30 text-white relative overflow-hidden transition-all duration-300">
+                        <div class="absolute right-[-20px] top-[-20px] opacity-10">
+                            <i data-lucide="award" class="w-48 h-48"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-wistron-green mb-4 relative z-10 zh-block">核心財務成就</h3>
+                        <h3 class="text-xl font-bold text-wistron-green mb-4 relative z-10 en-block hidden">Core Financial Achievements</h3>
+                        
+                        <div class="mb-4 relative z-10">
+                            <div class="text-4xl font-black text-white mb-2 zh-block">2.19 <span class="text-xl font-bold">兆台幣</span></div>
+                            <div class="text-4xl font-black text-white mb-2 en-block hidden">NT$ 2.19 <span class="text-xl font-bold">Trillion</span></div>
+                            <p class="text-slate-300 zh-block text-xs">2025 年營收創下歷史新高（年增 108%）</p>
+                            <p class="text-slate-300 en-block hidden text-xs">2025 Annual revenue broke historical records (108% YoY increase)</p>
+                        </div>
+                        <div class="mb-4 relative z-10">
+                            <div class="text-4xl font-black text-wistron-green mb-2">9.04 <span class="text-xl font-bold">元</span></div>
+                            <p class="text-slate-300 zh-block text-xs">每股盈餘 (EPS) 同步刷新歷史紀錄</p>
+                            <p class="text-slate-300 en-block hidden text-xs">EPS reached an all-time high of NT$9.04</p>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mt-4 pt-4 border-t border-wistron-teal/30 zh-block">
+                            在 AI 轉型策略的強力推動下，稅後純益達 274 億元（年增 57.1%），營收、獲利與 EPS 三項核心指標同步刷新歷史紀錄。
+                        </p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mt-4 pt-4 border-t border-wistron-teal/30 en-block hidden en-text italic">
+                            Driven by its AI transformation strategy, Wistron set record-breaking operational performances in 2025, reaching NT$27.4 billion in net profit (57.1% YoY increase). Revenue, profit, and EPS all hit historic highs simultaneously.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 2: Core Tech ================= -->
+            <div id="content-tech" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">核心技術：高價值 AI 基礎設施</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Core Technology: AI Infrastructure</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- 一站式垂直整合服務 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-wistron-teal flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-wistron-lightTeal dark:bg-slate-700 p-4 rounded-full">
+                            <i data-lucide="layers" class="h-8 w-8 text-wistron-teal dark:text-wistron-lightTeal"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">L6 至 L11 一站式垂直整合服務</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">L6 to L11 One-Stop Vertical Integration</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                緯創目前最強大的核心競爭優勢，在於具備提供從 L6（伺服器基板/主板製造）到 L10（完整準系統機箱），甚至涵蓋至 L11（整機櫃組裝與高階系統整合測試）的一站式垂直整合服務能力。這種深度的活動嵌入與完整製造護城河，使緯創成功在晶片研發與製造階段掌握極高的技術與整合效率。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>L6 to L11 One-Stop Vertical Integration:</strong> Wistron's primary competitive advantage lies in its comprehensive manufacturing moat spanning from L6 (GPU substrates) and L10 (barebone systems) to L11 (full rack assembly and high-end system testing). This deep embedding of activities grants clients exceptional manufacturing flexibility and unmatched integration efficiency.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 頂尖合作夥伴與早期開發 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-wistron-green flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-wistron-lightGreen dark:bg-slate-700 p-4 rounded-full">
+                            <i data-lucide="cpu" class="h-8 w-8 text-wistron-green"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">頂尖合作夥伴與早期共同開發者</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">Top Partners & Early Co-Developer</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                緯創與全球晶片巨頭 NVIDIA 維持著長年且極為緊密的協同研發信任關係。雙方共同研發超過十年，讓緯創能在晶片開發初期即與原廠同步進行電路設計與熱傳導模擬，成功從「接單代工者」演進為 AI 基礎設施的<strong>「共同開發者 (Co-developer)」</strong>。目前緯創手握 NVIDIA Blackwell 架構約 85% 的高階基板供應權（包含輝達 GB200 及下一代 Vera Rubin VR200 平台供應鏈），並同時穩定供應 AMD 新平台所需的 GPU 模組與基板，穩居全球 AI 算力核心地位。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>Top Partners & Early Co-Development:</strong> With over a decade of deep joint development trust with NVIDIA, Wistron conducts circuit design and thermal simulation synchronously with NVIDIA during initial chip development, evolving from an order taker into a "co-developer". Wistron commands an estimated 85% market share in substrate supply for the Blackwell architecture (including GB200 and the next-gen Vera Rubin VR200 platforms), and simultaneously supplies AMD's new platforms, placing the company at the core of the global AI supply chain.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 先進散熱技術 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-blue-400 flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-blue-50 dark:bg-slate-700 p-4 rounded-full">
+                            <i data-lucide="droplet" class="h-8 w-8 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">先進智慧液冷散熱技術</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">Advanced Smart Liquid Cooling Technology</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                面對高算力 GPU 晶片所帶來的嚴重散熱與高功耗瓶頸，緯創研發資源全面鎖定水冷板 (Cold Plate)、冷卻液分配裝置 (CDU) 與液冷系統的整合，掌握「智慧液冷系統」等多項關鍵專利，透過卓越的工程設計力建立起高難度的技術護城河，搶佔綠色永續運算先機。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>Advanced Smart Liquid Cooling Technology:</strong> R&D resources are fully locked onto the integration of Cold Plates, Coolant Distribution Units (CDUs), and complete liquid cooling systems. By securing critical patents and engineering liquid cooling technologies, Wistron has established highly robust entry barriers, seizing the first-mover advantage in green computing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 3: Global Footprint ================= -->
+            <div id="content-global" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">全球佈局：具韌性的供應鏈</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Global Footprint & Resilience</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 台灣核心：高階研發與製造 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 relative overflow-hidden transition-all duration-300">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-wistron-lightTeal dark:bg-slate-900 rounded-bl-full -z-10"></div>
+                        <h3 class="text-2xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-4 zh-block">台灣核心：AI 智慧園區與竹北二廠</h3>
+                        <h3 class="text-2xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-4 en-block hidden">Taiwan Core: AI Smart Park & Zhubei Plant 2</h3>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6 zh-block">
+                            緯創採取「高階產能留台灣」的策略，投資超過 140 億元台幣建置「新竹 AI 智慧園區」與「竹北二廠」（或斥資近 90 億元擴建新竹廠），預計於 2026 年開始量產，主要用於供應全球頂級高階 GPU 客戶的龐大先進製造與研發需求。
+                        </p>
+                        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-100 dark:border-slate-800 en-block hidden">
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic">
+                                <strong>Taiwan Core: AI Smart Park and Zhubei Plant 2:</strong> Adopting the strategy of "keeping high-end capacity in Taiwan," Wistron has invested over NT$14 billion in building the Hsinchu AI Smart Park and Zhubei Plant 2. Mass production is scheduled to begin in 2026, primarily catering to the massive demands of high-end GPU clients.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 海外擴張：北美與東南亞佈局 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 relative overflow-hidden transition-all duration-300">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-wistron-lightGreen dark:bg-slate-900 rounded-bl-full -z-10"></div>
+                        <h3 class="text-2xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-4 zh-block">海外擴張與「中國+1」策略</h3>
+                        <h3 class="text-2xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-4 en-block hidden">Overseas Footprint & "China+1"</h3>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-6 zh-block">
+                            為就近服務北美大型雲端巨頭（CSP）客戶並降低地緣政治風險，緯創積極擴大全球製造版圖：美國德州達拉斯新廠預計於 2026 年上半年正式投入量產，搭配墨西哥廠形成完整的北美近岸製造鏈。同時，將部分組裝設備與產線移轉至越南與馬來西亞，落實<strong>「中國+1」</strong>策略，建構具備極高韌性的全球在地化生產基地。
+                        </p>
+                        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-100 dark:border-slate-800 en-block hidden">
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic">
+                                <strong>Overseas Footprint & China+1:</strong> By establishing a regionalized footprint across Texas (USA), Mexico, Vietnam, and Malaysia, Wistron successfully implements the "China+1" strategy, meeting global Cloud Service Providers' (CSP) stringent demands for localized supply chain resilience and risk mitigation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 韌性優勢與存貨管理 -->
+                    <div class="lg:col-span-2 bg-gradient-to-r from-wistron-darkTeal to-wistron-teal rounded-2xl shadow-sm p-8 text-white flex flex-col md:flex-row items-center gap-8 transition-all duration-300">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="shield" class="h-20 w-20 text-wistron-green"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 zh-block">全球產能韌性與存貨管理 (Asset Orchestration)</h3>
+                            <h3 class="text-2xl font-bold mb-3 en-block hidden">Global Capacity Resilience & Asset Orchestration</h3>
+                            <p class="text-wistron-lightTeal leading-relaxed mb-4 zh-block">
+                                這種全球分散且區域化的「資產編排 (Asset Orchestration)」配置模式，不僅能有效分散地緣政治壁壘，更能靈活應對供應鏈上長交期（Long-lead-time）物料短缺問題。目前公司已提前策略性備料，將存貨規模提升至 4,253 億元台幣，確保 2027 年前的全球客戶訂單皆能穩定且高良率地出貨。
+                            </p>
+                            <p class="text-sm text-wistron-lightTeal/70 en-text italic border-t border-wistron-teal/50 pt-3 en-block hidden">
+                                <strong>Global Capacity Resilience & Asset Orchestration:</strong> This multi-regional manufacturing model ensures global supply continuity. Wistron has strategically stockpiled key components, raising its inventory scale to NT$425.3 billion to secure order fulfillment and prevent potential material bottlenecks through 2027.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 4: Performance ================= -->
+            <div id="content-performance" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">經營績效：財務實力與市場地位</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Performance & Market Positioning</p>
+                </div>
+
+                <!-- 財務亮點與未來預估 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i data-lucide="bar-chart-2" class="h-6 w-6 text-wistron-green"></i>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 zh-block">財務亮點與未來預估</h3>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 en-block hidden">Financial Highlights & Future Outlook</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                        <div class="bg-gradient-to-br from-wistron-lightTeal to-white dark:from-slate-900 dark:to-slate-800 p-6 rounded-xl border border-wistron-teal/20 text-center transition-all">
+                            <p class="text-slate-500 dark:text-slate-400 mb-2 zh-block">2026 年預估 EPS 上看</p>
+                            <p class="text-slate-500 dark:text-slate-400 mb-2 en-block hidden">Projected 2026 EPS Up To</p>
+                            <div class="text-5xl font-black text-wistron-darkTeal dark:text-wistron-lightTeal">13.52 <span class="text-xl">元</span></div>
+                        </div>
+                        <div class="bg-gradient-to-br from-wistron-lightGreen to-white dark:from-slate-900 dark:to-slate-800 p-6 rounded-xl border border-wistron-green/20 text-center transition-all">
+                            <p class="text-slate-500 dark:text-slate-400 mb-2 zh-block">資產運用效率與周轉率</p>
+                            <p class="text-slate-500 dark:text-slate-400 mb-2 en-block hidden">Asset Turnover Ratio</p>
+                            <div class="text-5xl font-black text-wistron-green">0.52</div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 zh-block">
+                        在 AI 轉型帶動產品毛利率持續上揚下，2025 年營收衝破歷史紀錄。展望 2026 年，法人預估緯創的成長潛力將維持在 40% 以上。受惠於高毛利的 GPU 運算產品出貨占比攀升，每股盈餘（EPS）更有機會由去年的 9.04 元進一步上看至 <strong>13.52 元</strong>，資產周轉率達 0.52，在資本密集型科技代工產業中，展現出極佳的營運與資產效率。
+                    </p>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-100 dark:border-slate-800 en-block hidden">
+                        <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic">
+                            <strong>Financial Highlights & Harvest Phase:</strong> With Wistron's structural shift to high-value computing products, institutional investors project that 2026 EPS could scale to NT$13.52. The asset turnover ratio stands at 0.52, demonstrating exceptional asset-utilization and operational efficiency within the capital-intensive IT manufacturing industry.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 業務結構質變 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="trending-up" class="h-6 w-6 text-wistron-teal"></i>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 zh-block">業務結構質變：擺脫「代工魔咒」</h3>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 en-block hidden">Structural Business Pivot: Escaping Low-Margin Red Ocean</h3>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="font-bold text-slate-700 dark:text-slate-300 zh-block">伺服器與高階運算相關營收占比 (截至 2025 Q3)</span>
+                            <span class="font-bold text-slate-700 dark:text-slate-300 en-block hidden text-xs">Server & Advanced Computing Revenue Share (As of Q3 2025)</span>
+                            <span class="text-2xl font-bold text-wistron-teal dark:text-wistron-green zh-block">&gt; 70%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-900 rounded-full h-4">
+                            <div class="bg-gradient-to-r from-wistron-teal to-wistron-green h-4 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 zh-block">
+                        緯創的產品結構已發生根本性的高毛利質變：原本佔大宗的 PC 與終端消費型裝置營收占比大幅降至約 38%，化為穩定的現金流守城來源；相對地，截至 2025 年第三季，伺服器相關業務營收占比已正式突破 70%（其中高毛利的 AI 伺服器營收占比更正式突破 50%）。緯創已成功從「傳統組裝代工專家」翻轉為「高附加價值先進製造服務提供者」。
+                    </p>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-100 dark:border-slate-800 en-block hidden">
+                        <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic">
+                            <strong>Structural Business Pivot:</strong> Wistron's product structure has undergone a fundamental transformation. PC and client devices, once the majority, have declined to around 38% of revenue. Conversely, as of Q3 2025, server-related business accounted for over 70% of total revenue (with high-margin AI servers exceeding 50%), successfully pivoting Wistron into a high-value advanced technology services leader.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 競爭優勢與資產效率 -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border border-wistron-teal/10 dark:border-slate-700 transition-all duration-300">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="award" class="h-6 w-6 text-wistron-green"></i>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 zh-block">寡占市場地位與股東權益報酬率</h3>
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 en-block hidden">Market Positioning & ROE</h3>
+                    </div>
+
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 zh-block">
+                        儘管電子代工產業普遍具有高營收、低毛利、高資本支出的特性，但緯創憑藉先進 AI 產品專利、出色的產能動態調整效率，股東權益報酬率 (ROE) 達到 4.97%，優於傳統代工同業。在掌握先進 AI 晶片架構的核心一線廠商中，與鴻海、廣達等寡占市場對手並駕齊驅，享有高度護城河保障。
+                    </p>
+                    <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-100 dark:border-slate-800 en-block hidden">
+                        <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic">
+                            <strong>Market Positioning & ROE:</strong> Wistron is ranked alongside Quanta and Foxconn in the "Tier-1 Tech Leaders" group. Its Return on Equity (ROE) stands at 4.97%, showcasing strong competitive advantage and profitability under oligopoly market structures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 5: ESG & Digital ================= -->
+            <div id="content-esg" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">數位轉型與永續經營</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">ESG & Digital Transformation</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- ESG 標竿表現 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-t-4 border-wistron-green dark:border-slate-700 flex flex-col transition-all duration-300">
+                        <i data-lucide="leaf" class="h-8 w-8 text-wistron-green mb-4"></i>
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 zh-block">ESG 永續全球標竿與評級</h3>
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 en-block hidden">Global ESG Leader Ratings</h3>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 zh-block">
+                            在 2026 年標普全球 (S&P Global) 永續年鑑中，緯創榮膺電腦及周邊設備產業全球第一名，並連續兩年進入 Top 1% 最高榮譽榜。此外，於 CDP 環境資訊評鑑中，更在「氣候變遷」與「水安全」雙項目獲得最高榮譽 A List 評級（全球僅前 4% 企業獲此成績），在國際綠色供應鏈中具備極高話語權。
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 en-block hidden">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 en-text italic">
+                                <strong>Global ESG Benchmark:</strong> Ranked first worldwide in the Computer Peripherals category in the S&P Global Sustainability Yearbook, achieving the Top 1% Distinction for two consecutive years. Received the highest "A List" rating in both Climate Change and Water Security under CDP evaluation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 數位燈塔工廠與碳中和 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-t-4 border-wistron-teal dark:border-slate-700 flex flex-col transition-all duration-300">
+                        <i data-lucide="monitor" class="h-8 w-8 text-wistron-teal mb-4"></i>
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 zh-block">WEF 數位燈塔工廠與碳中和目標</h3>
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-3 en-block hidden">Digital Lighthouse Factories & Carbon Neutrality</h3>
+                        <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-4 zh-block">
+                            自 2019 年啟動數位轉型藍圖以來，緯創自主研發建立了 R360 全智動生產系統與 AVATAR 智慧供應鏈平台，全面導入數位孿生與 AI 視覺瑕疵檢測 (AOI)，提升整體工廠生產效率達 32%，並曾斬獲鼎革獎三項首獎。智慧園區專案更已累計減碳 5.4 萬噸（約 139 座大安森林公園吸碳量），穩步邁向 2030 年碳中和目標。
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 en-block hidden">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 en-text italic">
+                                <strong>Lighthouse Factory & Decarbonization:</strong> Validated as a WEF Global Lighthouse Network, Wistron introduced Digital Twin technology and AI-powered Automated Optical Inspection (AOI), driving a 32% increase in productivity. Smart campus initiatives have reduced carbon emissions by 54,000 tons, marching toward 2030 carbon neutrality.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 人才培育與透明治理 -->
+                    <div class="md:col-span-2 bg-gradient-to-r from-slate-900 to-wistron-darkTeal rounded-2xl shadow-sm p-8 text-white flex flex-col lg:flex-row gap-6 items-center transition-all duration-300">
+                        <div class="flex-shrink-0">
+                            <i data-lucide="users" class="h-16 w-16 text-wistron-green"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 zh-block">4D 人才培育機制與透明治理</h3>
+                            <h3 class="text-2xl font-bold mb-3 en-block hidden">4D Talent Mechanism & Transparent Governance</h3>
+                            <p class="text-slate-200 leading-relaxed mb-4 zh-block text-sm">
+                                緯創積極推動 4D（Define, Discover, Develop, Deploy）發展機制以系統化培育中高階優秀經理人，並由董事會直接監督 CEO 接班計畫，於 2026 年被《TIME》雜誌評選為亞太地區最佳企業之一。在企業治理上，緯創落實獨立董事過半制度，且誠信舉報案件每季直接送交全體獨董，展現極高透明度。
+                            </p>
+                            <p class="text-sm text-slate-400 en-text italic border-t border-wistron-teal/50 pt-3 en-block hidden">
+                                <strong>Talent & Governance:</strong> Implementing a 4D development mechanism to systematically nurture talent, Wistron was selected as one of the best companies in the Asia-Pacific region by TIME magazine. The company enforces a majority-independent board, ensuring robust compliance and operational transparency.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 6: Future Outlook ================= -->
+            <div id="content-future" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">未來藍圖：創新研發與多角化佈局</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Future Outlook & Innovation</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- 第二成長引擎：多元化佈局 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-wistron-teal flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-wistron-lightTeal dark:bg-slate-750 p-4 rounded-full">
+                            <i data-lucide="git-branch" class="h-8 w-8 text-wistron-teal dark:text-wistron-lightTeal"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">「探索與開發」雙軌戰略：高價值多角化</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">Dual-track Strategy: Sensing & Seizing Opportunities</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                緯創採取策略管理中的雙軌並行模式：在「開發」核心 AI 伺服器高毛利業務的同時，積極「探索」電動車載板（如智慧座舱系統、車用 ECU）、企業資安以及高毛利之智慧醫療、自動駕駛載板等新興領域，將深厚的硬體製造優勢推向軟硬整合的「科技服務化」，開拓極具潛力的第二成長曲線。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>Dual-track Strategy:</strong> Wistron employs a dual-track growth strategy. While developing its core AI computing business, it is actively exploring emerging sectors such as electric vehicle onboard boards, cybersecurity, and smart healthcare to unlock a high-margin second growth engine.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 網通事業爆發性成長 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-wistron-green flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-wistron-lightGreen dark:bg-slate-755 p-4 rounded-full">
+                            <i data-lucide="wifi" class="h-8 w-8 text-wistron-green"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">第二成長關鍵：網通事業全面翻轉</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">The Networking Catalyst</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                受惠於 AI 資料中心對超高速傳輸速率的剛性擴張需求，緯創在 2025 年成功斬獲北美最大網通大廠之指標性訂單。法人預估，2026 年網通產品的出貨量將大幅成長達 10 倍以上，帶動該網通事業體由虧轉盈，成為核心 AI 算力之外，集團中最強勁的營收與獲利爆發引擎。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>The Networking Catalyst:</strong> Driven by skyrocketing high-speed networking demands in AI datacenters, Wistron secured massive North American networking orders in 2025. Product shipments are projected to grow tenfold in 2026, serving as a powerful profit catalyst for the entire business unit.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 持續領先與不可替代性 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-8 border-l-4 border-blue-400 flex flex-col lg:flex-row gap-6 items-start transition-all duration-300">
+                        <div class="flex-shrink-0 bg-blue-50 dark:bg-slate-755 p-4 rounded-full">
+                            <i data-lucide="fast-forward" class="h-8 w-8 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 zh-block">訂單高見度與開發效能</h3>
+                            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 en-block hidden">Order Visibility & R&D Indispensability</h3>
+                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3 zh-block">
+                                憑藉強大的 NPI（新產品導入）能力與工程設計，緯創目前的訂單能見度已清晰直達 2027 年。隨著技術含量與設計門檻更高的次世代算力運算板於 2026 年下半年開始放量，預估今年 AI 相關營收將挑戰三位數（翻倍以上）的爆發性成長。同時，緯創也致力於縮短 NPI 工程打樣至量產的週期達 15%~20%，持續穩固其在國際客戶供應鏈中不可替代的戰略伙伴地位。
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 en-text italic border-t border-slate-100 dark:border-slate-700 pt-3 en-block hidden">
+                                <strong>Sustained Leadership & Indispensability:</strong> Wistron's order visibility stretches clearly into 2027. By shortening the engineering NPI cycle by 15% to 20% and ramping up next-gen high-tech compute substrates, Wistron secures its highly sticky, irreplaceable partner role in global tech supply chains.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 7: Quiz (互動測驗) ================= -->
+            <div id="content-quiz" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">互動知識小測驗</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Interactive Knowledge Quiz</p>
+                </div>
+
+                <div id="quiz-container" class="max-w-3xl mx-auto space-y-12">
+                    <!-- Questions will be injected by JS -->
+                </div>
+
+                <div id="quiz-result" class="hidden max-w-3xl mx-auto bg-gradient-to-r from-wistron-teal to-wistron-green text-white p-8 rounded-2xl text-center shadow-xl">
+                    <h3 class="text-2xl font-bold mb-2">測驗完成！</h3>
+                    <p class="text-lg opacity-90 mb-4">您的總分是：<span id="final-score" class="text-4xl font-black">0</span> / 5</p>
+                    <button onclick="resetQuiz()" class="px-6 py-2 bg-white text-wistron-darkTeal font-bold rounded-full hover:bg-slate-100 transition-all">重新挑戰</button>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 8: Team & Reflections (團隊與反思) ================= -->
+            <div id="content-team" class="tab-content min-h-screen p-6 md:p-12 space-y-8 hidden bg-gradient-to-br from-white to-wistron-lightTeal dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
+                <div class="border-b border-wistron-teal/20 pb-4 mb-8">
+                    <h2 class="text-4xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal">團隊與反思</h2>
+                    <p class="text-wistron-teal dark:text-wistron-green font-semibold mt-2 en-text tracking-wide uppercase text-sm">Team Introduction & Reflections</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Team Members (已移除 M1/M2 圓圈，版面精緻對齊) -->
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-wistron-teal/10 dark:border-slate-700">
+                        <h3 class="text-xl font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-6 flex items-center">
+                            <i data-lucide="users" class="mr-2 text-wistron-teal"></i> 小組成員介紹
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 text-base text-slate-700 dark:text-slate-200">
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 1</p><p class="text-lg font-semibold">陳舒妤</p></div>
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 2</p><p class="text-lg font-semibold">吳叡慈</p></div>
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 3</p><p class="text-lg font-semibold">何思穎</p></div>
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 4</p><p class="text-lg font-semibold">張蓉尹</p></div>
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 5</p><p class="text-lg font-semibold">黃玟慈</p></div>
+                            <div><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 6</p><p class="text-lg font-semibold">黃紫晶</p></div>
+                            <div class="sm:col-span-2"><p class="font-bold text-wistron-teal dark:text-wistron-green text-sm">組員 7</p><p class="text-lg font-semibold">陳俊言</p></div>
+                        </div>
+                    </div>
+
+                    <!-- AI Tool Usage -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-wistron-teal/10 dark:border-slate-700">
+                            <h3 class="text-lg font-bold text-wistron-darkTeal dark:text-wistron-lightTeal mb-4 flex items-center">
+                                <i data-lucide="cpu" class="mr-2 text-wistron-green"></i> AI 工具運用聲明
+                            </h3>
+                            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-900 p-5 rounded-xl border border-slate-100 dark:border-slate-800">
+                                本專案在資料搜集與報告架構階段使用了 AI 工具輔助內容梳理；在網頁設計過程中，運用了 AI 進行單頁式應用程式(SPA)的程式碼重構與響應式排版。所有 AI 生成內容皆經過人工審閱與邏輯修正，符合學術誠信原則。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="bg-slate-950 text-slate-400 py-8 text-center text-sm border-t border-wistron-teal/20 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto px-4 space-y-2">
+                <p class="font-bold text-slate-200 tracking-wider">1142 國際策略管理 - 期末互動式學習網頁競賽</p>
+                <p class="text-xs text-slate-500">授課教師：梅筱珍 教授 | © 2026 國際策略管理 G1 Merida. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let currentLang = 'zh';
+        let currentActiveTab = 'home';
+        let isSpeaking = false;
+        let speechUtterance = null;
+
+        // Quiz Data
+        const quizData = [
+            {
+                q: "緯創近年成功的核心策略為何？",
+                options: ["大規模低利組裝", "「減法哲學」與價值重估", "擴大手機代工規模", "僅專注於傳統PC製造"],
+                ans: 1
+            },
+            {
+                q: "緯創目前在 NVIDIA 最新 Blackwell 架構的基板供應權約佔多少比例？",
+                options: ["30%", "50%", "85%", "100%"],
+                ans: 2
+            },
+            {
+                q: "為了服務北美大型雲端巨頭 (CSP) 客戶，緯創在美國哪裡設置了新廠？",
+                options: ["加州", "德州達拉斯", "紐約", "華盛頓州"],
+                ans: 1
+            },
+            {
+                q: "截至 2025 年第三季，緯創哪一項業務營收占比已突破 70%？",
+                options: ["筆記型電腦", "智慧型手機", "伺服器相關業務", "智慧醫療"],
+                ans: 2
+            },
+            {
+                q: "緯創如何應對高算力晶片帶來的散熱瓶頸？",
+                options: ["僅使用風扇冷卻", "導入次世代智慧液冷散熱技術", "降低晶片效能", "完全依賴客戶解決"],
+                ans: 1
+            }
+        ];
+
+        let quizState = new Array(quizData.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map((item, i) => `
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                    <h4 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">Q${i+1}. ${item.q}</h4>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, optIdx) => `
+                            <button onclick="handleQuizSelect(${i}, ${optIdx})" id="q${i}-opt${optIdx}" 
+                                class="quiz-opt w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all text-sm">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="q${i}-feedback" class="mt-3 hidden text-xs font-bold px-3 py-1 rounded-full inline-block"></div>
+                </div>
+            `).join('');
+        }
+
+        function handleQuizSelect(qIdx, optIdx) {
+            if (quizState[qIdx] !== null) return; 
+            
+            quizState[qIdx] = optIdx;
+            const correctAns = quizData[qIdx].ans;
+            const feedback = document.getElementById(`q${qIdx}-feedback`);
+            const btn = document.getElementById(`q${qIdx}-opt${optIdx}`);
+
+            feedback.classList.remove('hidden');
+            if (optIdx === correctAns) {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'dark:bg-green-900/30', 'dark:text-green-400');
+                feedback.innerText = "✓ 正確！";
+                feedback.classList.add('bg-green-50', 'text-green-600', 'dark:bg-green-900/20');
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'dark:bg-red-900/30', 'dark:text-red-400');
+                feedback.innerText = `✗ 錯誤。正確答案是：${quizData[qIdx].options[correctAns]}`;
+                feedback.classList.add('bg-red-50', 'text-red-600', 'dark:bg-red-900/20');
+            }
+
+            if (quizState.every(s => s !== null)) {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            const score = quizState.reduce((acc, curr, idx) => acc + (curr === quizData[idx].ans ? 1 : 0), 0);
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('quiz-result').classList.remove('hidden');
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            quizState = new Array(quizData.length).fill(null);
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tab and Logic
+        function switchTab(tabId) {
+            stopVoice();
+            currentActiveTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            applyLanguageFilter();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                if (button.id === 'tab-team') {
+                    button.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap text-amber-300 hover:bg-white/10 hover:text-amber-400 mt-4 border border-amber-500/30";
+                } else if (button.id === 'tab-quiz') {
+                    button.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap text-wistron-green hover:bg-white/10 hover:text-white mt-1 border border-wistron-green/30";
+                } else {
+                    button.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap text-slate-300 hover:bg-white/10 hover:text-wistron-green mt-1";
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (tabId === 'team') {
+                activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap bg-gradient-to-r from-amber-500 to-orange-400 text-white font-bold shadow-lg shadow-amber-500/20 mt-4";
+            } else if (tabId === 'quiz') {
+                activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap bg-gradient-to-r from-emerald-500 to-wistron-green text-white font-bold shadow-lg shadow-emerald-500/20 mt-1";
+            } else {
+                activeBtn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all whitespace-nowrap bg-gradient-to-r from-wistron-teal to-wistron-green text-white font-bold shadow-lg shadow-wistron-teal/20 mt-1";
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('lang-zh').className = lang === 'zh' ? "px-3.5 py-1 text-xs font-bold rounded-md bg-white dark:bg-slate-700 text-wistron-teal shadow-sm transition-all" : "px-3.5 py-1 text-xs font-bold rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all";
+            document.getElementById('lang-en').className = lang === 'en' ? "px-3.5 py-1 text-xs font-bold rounded-md bg-white dark:bg-slate-700 text-wistron-teal shadow-sm transition-all" : "px-3.5 py-1 text-xs font-bold rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 transition-all";
+            applyLanguageFilter();
+        }
+
+        function applyLanguageFilter() {
+            const activePage = document.getElementById(`content-${currentActiveTab}`);
+            if (!activePage) return;
+            activePage.querySelectorAll('.zh-block').forEach(b => b.classList.toggle('hidden', currentLang === 'en'));
+            activePage.querySelectorAll('.en-block').forEach(b => b.classList.toggle('hidden', currentLang === 'zh'));
+        }
+
+        // 明暗模式
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // 語音播放控制
+        function toggleVoice() {
+            isSpeaking ? stopVoice() : startVoice();
+        }
+
+        function startVoice() {
+            if (!('speechSynthesis' in window)) return alert("瀏覽器不支援語音！");
+            window.speechSynthesis.cancel();
+            const activePage = document.getElementById(`content-${currentActiveTab}`);
+            let text = "";
+            const targets = activePage.querySelectorAll(currentLang === 'zh' ? '.zh-block' : '.en-block');
+            targets.forEach(el => text += el.innerText + "。 ");
+            if (!text.trim()) return;
+            speechUtterance = new SpeechSynthesisUtterance(text);
+            speechUtterance.lang = currentLang === 'en' ? 'en-US' : 'zh-TW';
+            speechUtterance.onstart = () => {
+                isSpeaking = true;
+                document.getElementById('voice-text').innerText = "停止播放";
+                document.getElementById('stop-voice-btn').classList.remove('hidden');
+            };
+            speechUtterance.onend = resetVoiceUI;
+            window.speechSynthesis.speak(speechUtterance);
+        }
+
+        function stopVoice() {
+            window.speechSynthesis.cancel();
+            resetVoiceUI();
+        }
+
+        function resetVoiceUI() {
+            isSpeaking = false;
+            document.getElementById('voice-text').innerText = "語音朗讀";
+            document.getElementById('stop-voice-btn').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyLanguageFilter();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
